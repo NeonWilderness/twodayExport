@@ -7,7 +7,7 @@ const argv = require('minimist')(process.argv.slice(2));
 const fs = require('node:fs');
 const path = require('node:path');
 const pkg = require('../package.json');
-const Twoday = require('@neonwilderness/twoday');
+const { Twoday } = require('@neonwilderness/twoday');
 
 require('node:process').loadEnvFile();
 
@@ -23,7 +23,7 @@ if (!argv.platform) {
 }
 const platform = argv.platform.toLowerCase();
 
-const td = new Twoday.Twoday(platform);
+const td = new Twoday(platform);
 td.login()
   .then(() => td.useLayout(alias, 'export'))
   .then(() =>

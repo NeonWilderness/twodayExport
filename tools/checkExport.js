@@ -6,7 +6,7 @@
 const argv = require('minimist')(process.argv.slice(2));
 const fs = require('node:fs');
 const path = require('node:path');
-const Twoday = require('@neonwilderness/twoday');
+const { Twoday } = require('@neonwilderness/twoday');
 const validFmTestcases = require('./checks/validFm');
 const validBodyTestcases = require('./checks/validBody');
 const validCommentsTestcases = require('./checks/validComments');
@@ -55,7 +55,7 @@ const readComments = chunks => {
 };
 
 const getTopics = blog => {
-  const td = new Twoday.Twoday('prod');
+  const td = new Twoday('prod');
   return td
     .getStoryTopics(blog)
     .then(topics => topics.map(topic => topic.url.split('/').reverse()[1]))
